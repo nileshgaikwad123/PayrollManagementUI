@@ -1,0 +1,694 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\employeestatutorydetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\employeestatutorydetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\attendance\\iattendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\attendance\\iattendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\attendance\\attendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\attendance\\attendanceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\dto\\attendance\\biometricpunchdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\dto\\attendance\\biometricpunchdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\attendancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\attendancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\outdoorduty.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\outdoorduty.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\attendance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\attendance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\payrollprocessing\\payrollprocessingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\payrollprocessing\\payrollprocessingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\outdoorduty\\outdoordutyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\outdoorduty\\outdoordutyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\outdoordutycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\outdoordutycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\outdoorduty\\ioutdoordutyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\outdoorduty\\ioutdoordutyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\form16\\form16service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\form16\\form16service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\email\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\email\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\leavecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\leavecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\employee\\employeeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\employee\\employeeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\leavemanagement\\leavemanagementservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\leavemanagement\\leavemanagementservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\leave\\leaveservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\leave\\leaveservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\leaverequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\leaverequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\dto\\leavedetails\\leaverequestcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\dto\\leavedetails\\leaverequestcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\leave\\ileaveservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\leave\\ileaveservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\leavecreditledger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\leavecreditledger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\leaveadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\leaveadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\leavemanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\leavemanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\assignleavetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\assignleavetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\leavetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\leavetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\dto\\employee\\employeefulldetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\dto\\employee\\employeefulldetaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\dto\\employeepfdetails\\employeepfdetailsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\dto\\employeepfdetails\\employeepfdetailsdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\employeepfdetailscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\employeepfdetailscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\employeepfdetails\\employeepfdetailsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\employeepfdetails\\employeepfdetailsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\employeepfdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\employeepfdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\services\\employeepfdetails\\iemployeepfdetailsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\services\\employeepfdetails\\iemployeepfdetailsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\employeebankdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\employeebankdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\model\\employeedocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\model\\employeedocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\controllers\\iclockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\controllers\\iclockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\dto\\attendance\\createattendancedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\dto\\attendance\\createattendancedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|d:\\main projects\\payrollmanagement\\payrollmanagementapi\\payrollmanagementapi\\dto\\attendance\\attendancerecorddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{26444893-6F36-4814-BCC6-3A8775762C22}|PayrollManagementAPI\\PayrollManagementAPI.csproj|solutionrelative:payrollmanagementapi\\dto\\attendance\\attendancerecorddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\appsettings.json",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\appsettings.json",
+              "RelativeToolTip": "PayrollManagementAPI\\appsettings.json",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACAAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-17T09:29:30.662Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IAttendanceService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Attendance\\IAttendanceService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\Attendance\\IAttendanceService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Attendance\\IAttendanceService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\Attendance\\IAttendanceService.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAkwA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T07:33:40.304Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AttendanceController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\AttendanceController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\AttendanceController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\AttendanceController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\AttendanceController.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAAAGoAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T07:22:02.189Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ApplicationDBContext.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Data\\ApplicationDBContext.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Data\\ApplicationDBContext.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Data\\ApplicationDBContext.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Data\\ApplicationDBContext.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAawCsAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:59:21.031Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "OutdoorDuty.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\OutdoorDuty.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\OutdoorDuty.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\OutdoorDuty.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\OutdoorDuty.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABYAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:27:27.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "IOutdoorDutyService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\OutdoorDuty\\IOutdoorDutyService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\OutdoorDuty\\IOutdoorDutyService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\OutdoorDuty\\IOutdoorDutyService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\OutdoorDuty\\IOutdoorDutyService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:30:03.548Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\Employee.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\Employee.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\Employee.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\Employee.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T07:19:48.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EmployeeStatutoryDetails.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeeStatutoryDetails.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\EmployeeStatutoryDetails.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeeStatutoryDetails.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\EmployeeStatutoryDetails.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:18:07.588Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AttendanceService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Attendance\\AttendanceService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\Attendance\\AttendanceService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Attendance\\AttendanceService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\Attendance\\AttendanceService.cs",
+              "ViewState": "AgIAAPcBAAAAAAAAAAAkwP0BAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T06:55:54.03Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BiometricPunchDto.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Attendance\\BiometricPunchDto.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\DTO\\Attendance\\BiometricPunchDto.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Attendance\\BiometricPunchDto.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\DTO\\Attendance\\BiometricPunchDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T09:36:48.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Program.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Program.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Program.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMIAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T10:26:16.957Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Attendance.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\Attendance.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\Attendance.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\Attendance.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\Attendance.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T07:20:12.441Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "LeaveRequest.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\LeaveRequest.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\LeaveRequest.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\LeaveRequest.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\LeaveRequest.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAcwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T09:59:30.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Form16Service.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Form16\\Form16Service.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\Form16\\Form16Service.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Form16\\Form16Service.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\Form16\\Form16Service.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAJIAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T06:56:48.433Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PayrollProcessingService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\PayrollProcessing\\PayrollProcessingService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\PayrollProcessing\\PayrollProcessingService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\PayrollProcessing\\PayrollProcessingService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\PayrollProcessing\\PayrollProcessingService.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAqwDUAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:49:27.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "OutdoorDutyService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\OutdoorDuty\\OutdoorDutyService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\OutdoorDuty\\OutdoorDutyService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\OutdoorDuty\\OutdoorDutyService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\OutdoorDuty\\OutdoorDutyService.cs",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAawLoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:30:14.075Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "OutdoorDutyController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\OutdoorDutyController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\OutdoorDutyController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\OutdoorDutyController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\OutdoorDutyController.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAqwHUAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:30:43.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "LeaveManagementService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\LeaveManagement\\LeaveManagementService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\LeaveManagement\\LeaveManagementService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\LeaveManagement\\LeaveManagementService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\LeaveManagement\\LeaveManagementService.cs",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAcwLcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T09:59:09.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "EmployeeController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\EmployeeController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\EmployeeController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\EmployeeController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\EmployeeController.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAcwIAAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:20:01.19Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Email\\EmailService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\Email\\EmailService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Email\\EmailService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\Email\\EmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T06:53:53.931Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LeaveController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\LeaveController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\LeaveController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\LeaveController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\LeaveController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAG0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T09:37:11.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "LeaveService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Leave\\LeaveService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\Leave\\LeaveService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Leave\\LeaveService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\Leave\\LeaveService.cs",
+              "ViewState": "AgIAANUBAAAAAAAAAAAcwN4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T09:34:10.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "EmployeeService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Employee\\EmployeeService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\Employee\\EmployeeService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Employee\\EmployeeService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\Employee\\EmployeeService.cs",
+              "ViewState": "AgIAAOMBAAAAAAAAAAAcwAQCAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:19:18.764Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "LeaveRequestCreateDto.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\LeaveDetails\\LeaveRequestCreateDto.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\DTO\\LeaveDetails\\LeaveRequestCreateDto.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\LeaveDetails\\LeaveRequestCreateDto.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\DTO\\LeaveDetails\\LeaveRequestCreateDto.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAABBwA4AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-01T11:04:39.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "LeaveCreditLedger.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\LeaveCreditLedger.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\LeaveCreditLedger.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\LeaveCreditLedger.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\LeaveCreditLedger.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAABBwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T09:32:53.438Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ILeaveService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Leave\\ILeaveService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\Leave\\ILeaveService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\Leave\\ILeaveService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\Leave\\ILeaveService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAhwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T09:34:01.725Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "AssignLeaveType.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\AssignLeaveType.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\AssignLeaveType.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\AssignLeaveType.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\AssignLeaveType.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAABBwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T09:32:19.165Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "LeaveAdminController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\LeaveAdminController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\LeaveAdminController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\LeaveAdminController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\LeaveAdminController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAABBwCgAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T09:36:57.891Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "LeaveManagementController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\LeaveManagementController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\LeaveManagementController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\LeaveManagementController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\LeaveManagementController.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAABBwEIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-01T05:34:54.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "LeaveType.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\LeaveType.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\LeaveType.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\LeaveType.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\LeaveType.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAABBwA0AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T09:32:34.951Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "EmployeePFDetailsController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\EmployeePFDetailsController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\EmployeePFDetailsController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\EmployeePFDetailsController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\EmployeePFDetailsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:20:11.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "EmployeePFDetailsDto.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\EmployeePFDetails\\EmployeePFDetailsDto.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\DTO\\EmployeePFDetails\\EmployeePFDetailsDto.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\EmployeePFDetails\\EmployeePFDetailsDto.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\DTO\\EmployeePFDetails\\EmployeePFDetailsDto.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAABBwAQAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:34:09.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "EmployeeFullDetailDto.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Employee\\EmployeeFullDetailDto.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\DTO\\Employee\\EmployeeFullDetailDto.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Employee\\EmployeeFullDetailDto.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\DTO\\Employee\\EmployeeFullDetailDto.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAABBwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T07:35:31.186Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "EmployeePFDetailsService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\EmployeePFDetails\\EmployeePFDetailsService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\EmployeePFDetails\\EmployeePFDetailsService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\EmployeePFDetails\\EmployeePFDetailsService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\EmployeePFDetails\\EmployeePFDetailsService.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAhwDEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:19:40.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "IEmployeePFDetailsService.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\EmployeePFDetails\\IEmployeePFDetailsService.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Services\\EmployeePFDetails\\IEmployeePFDetailsService.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Services\\EmployeePFDetails\\IEmployeePFDetailsService.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Services\\EmployeePFDetails\\IEmployeePFDetailsService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:19:32.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "EmployeePFDetails.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeePFDetails.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\EmployeePFDetails.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeePFDetails.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\EmployeePFDetails.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAABBwBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:18:57.433Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "EmployeeBankDetails.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeeBankDetails.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\EmployeeBankDetails.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeeBankDetails.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\EmployeeBankDetails.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAABBwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:18:45.708Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "EmployeeDocument.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeeDocument.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Model\\EmployeeDocument.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Model\\EmployeeDocument.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Model\\EmployeeDocument.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAABBwBYAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-31T05:18:23.432Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "AttendanceRecordDto.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Attendance\\AttendanceRecordDto.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\DTO\\Attendance\\AttendanceRecordDto.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Attendance\\AttendanceRecordDto.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\DTO\\Attendance\\AttendanceRecordDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T06:34:07.832Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "IClockController.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\IClockController.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\Controllers\\IClockController.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\Controllers\\IClockController.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\Controllers\\IClockController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAmwDgAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-29T09:06:32.435Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "CreateAttendanceDto.cs",
+              "DocumentMoniker": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Attendance\\CreateAttendanceDto.cs",
+              "RelativeDocumentMoniker": "PayrollManagementAPI\\DTO\\Attendance\\CreateAttendanceDto.cs",
+              "ToolTip": "D:\\Main Projects\\PayrollManagement\\PayrollManagementAPI\\PayrollManagementAPI\\DTO\\Attendance\\CreateAttendanceDto.cs",
+              "RelativeToolTip": "PayrollManagementAPI\\DTO\\Attendance\\CreateAttendanceDto.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAABBwBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T06:34:28.243Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
