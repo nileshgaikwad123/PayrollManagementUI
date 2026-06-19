@@ -151,7 +151,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "https://payroll.ncspms.in", "http://payroll.ncspms.in", "http://biometric.ncspms.in", "https://biometric.ncspms.in")
+        policy.WithOrigins("http://localhost:5173", "http://ncspayrollapi.ncspms.in", "https://ncspayrollapi.ncspms.in")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -236,7 +236,7 @@ using (var scope = app.Services.CreateScope())
             await roleManager.CreateAsync(new IdentityRole(roleName));
         }
     }
-    var adminEmail = "eminenceadmin@gmail.com";
+    var adminEmail = "admin@gmail.com";
     if (await userManager.FindByEmailAsync(adminEmail) == null)
     {
         var adminEmployee = new PayrollManagementAPI.Model.Employee
@@ -259,7 +259,7 @@ using (var scope = app.Services.CreateScope())
             Employee = adminEmployee
         };
 
-        var result = await userManager.CreateAsync(adminUser, "Eminence@123"); 
+        var result = await userManager.CreateAsync(adminUser, "Admin@123"); 
 
         if (result.Succeeded)
         {
