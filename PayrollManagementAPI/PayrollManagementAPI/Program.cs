@@ -151,7 +151,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://ncspayrollapi.ncspms.in", "https://ncspayrollapi.ncspms.in")
+        policy.WithOrigins("http://localhost:5173", "http://ncspayroll.ncspms.in", "https://ncspayroll.ncspms.in")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
