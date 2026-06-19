@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { Lock, Eye, EyeOff, Loader2, CheckCircle2 } from "lucide-react";
-import EminenceLogo from "../../assets/eminencee_logo.png";
+import NcsLogo from "../../assets/Ncs_Logo.png";
 import { resetPassword } from "./AuthService";
 import { toast } from "sonner";
 
@@ -96,8 +96,8 @@ const ResetPassword = () => {
       <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8 space-y-6">
         <div className="text-center">
           <img
-            src={EminenceLogo}
-            alt="Eminence Equipments Logo"
+            src={NcsLogo}
+            alt="Ncs Logo"
             className="w-48 mx-auto mb-4"
           />
           <h2 className="text-2xl font-bold text-gray-800">Set New Password</h2>

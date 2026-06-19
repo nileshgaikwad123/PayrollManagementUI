@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
-import EminenceLogo from "../../assets/eminencee_logo.png";
+import NcsLogo from "../../assets/Ncs_Logo.png";
 import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -9,8 +9,8 @@ const Login: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   // For Testing Purpose
-  // const [email, setEmail] = useState("eminenceadmin@gmail.com");
-  // const [password, setPassword] = useState("Eminence@123");
+  // const [email, setEmail] = useState("Ncsadmin@gmail.com");
+  // const [password, setPassword] = useState("Ncs@123");
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -54,8 +54,8 @@ const Login: React.FC = () => {
         {/* Logo and Header */}
         <div className="text-center">
           <img
-            src={EminenceLogo}
-            alt="Eminence Equipments Logo"
+            src={NcsLogo}
+            alt="Ncs Logo"
             className="w-48 mx-auto mb-4"
           />
           <h2 className="text-2xl font-bold text-gray-800">Welcome Back</h2>
@@ -182,7 +182,7 @@ const Login: React.FC = () => {
         </form>
       </div>
       <p className="mt-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Eminence Equipments. All rights reserved.
+        © {new Date().getFullYear()} Ncs . All rights reserved.
       </p>
     </div>
   );

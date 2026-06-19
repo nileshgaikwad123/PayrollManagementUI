@@ -130,5 +130,17 @@ namespace PayrollManagementAPI.Controllers
             var employees = await _employeeService.GetEmployeesByRoleAndDepartmentAsync(role, departmentId);
             return Ok(employees);
         }
+
+        [HttpPut("set-reporting")]
+        public async Task<IActionResult> SetEmployeeReporting(SetReportingDto dto)
+        {
+            var result = await _employeeService.SetEmployeeReportingAsync(dto);
+
+            if (!result)
+                return BadRequest("Unable to update reporting.");
+
+            return Ok("Reporting updated successfully.");
+        }
+
     }
 }

@@ -23,7 +23,8 @@ namespace PayrollManagementAPI.Services.Attendance
             {
                 var now = DateTime.Now;
                 // Set your trigger time here (e.g., 15:15 for 3:15 PM or 17:30 for 5:30 PM)
-                var cutoffTime = new TimeSpan(13, 01, 0);
+                //var cutoffTime = new TimeSpan(13, 01, 0);
+                var cutoffTime = new TimeSpan(20, 00, 0); // 8 PM
 
                 // If current time is past cutoff and we haven't run today
                 if (now.TimeOfDay >= cutoffTime && !_hasRunToday)
@@ -35,6 +36,11 @@ namespace PayrollManagementAPI.Services.Attendance
                         using (var scope = _serviceProvider.CreateScope())
                         {
                             var attendanceService = scope.ServiceProvider.GetRequiredService<IAttendanceService>();
+
+                            // NEW: handle single punch first
+                            await attendanceService.HandleSinglePunchAsync();
+
+                            // existing
                             await attendanceService.MarkAbsenteesAsync();
                         }
                         _hasRunToday = true;

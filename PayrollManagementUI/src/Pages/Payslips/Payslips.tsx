@@ -16,7 +16,7 @@ import autoTable from "jspdf-autotable";
 import { API_ENDPOINTS } from "../../API/apiConfig";
 import apiClient from "../../API/apiClient";
 import { useAuth } from "../../hooks/useAuth";
-import logo from "../../assets/eminencee_logo.png";
+import logo from "../../assets/Ncs_Logo.png";
 
 // --- INTERFACES to match your DTOs ---
 
@@ -212,17 +212,17 @@ const generatePayslipPDF = (
   const margin = 40;
 
   // --- Header and Company Details ---
-  doc.addImage(logo, "PNG", margin, margin, 120, 25);
+  doc.addImage(logo, "PNG", margin, margin, 120, 30);
   doc.setFontSize(14);
   doc.setFont("helvetica", "bold");
-  doc.text(payslipData.companyName, margin, margin + 40);
+  doc.text(payslipData.companyName, margin, margin + 60);
   doc.setFontSize(9);
   doc.setFont("helvetica", "normal");
   const addressLines = doc.splitTextToSize(
     payslipData.companyAddress.replace(/\\n/g, "\n"),
     200,
   );
-  doc.text(addressLines, margin, margin + 55);
+  doc.text(addressLines, margin, margin + 75);
 
   // --- Payslip Title and Month Block ---
   const fullTitleText = `Salary Slip For The Month of ${new Date(
@@ -291,14 +291,14 @@ const generatePayslipPDF = (
     doc.text(value, x + doc.getTextWidth(label) + 5, y);
   };
 
-  drawDetail("Name of Employee:", payslipData.fullName, margin, currentY);
+  drawDetail("Name of Employee:", payslipData.fullName, margin, currentY+10);
   drawDetail(
     "Date of Birth:",
     new Date(payslipData.dateOfBirth).toLocaleDateString("en-GB"),
     rightColX,
-    currentY,
+    currentY+5,
   );
-  currentY += 15;
+  currentY += 20;
   drawDetail("Designation:", payslipData.designation, margin, currentY);
   drawDetail(
     "Date of Joining:",

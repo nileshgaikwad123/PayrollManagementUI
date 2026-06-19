@@ -75,7 +75,8 @@ namespace PayrollManagementAPI.Data
 
         public DbSet<OrientationPolicy> Tbl_OrientationPolicies { get; set; }
         public DbSet<PolicyAcceptance> Tbl_PolicyAcceptances { get; set; }
-
+        public DbSet<LevelMaster> Tbl_LevelMasters { get; set; }
+        public DbSet<WeeklyOffMaster> WeeklyOffMasters { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

@@ -47,6 +47,7 @@ import TaxSlabManagement from "./Pages/Masters/TaxSlabs/TaxSlabManagement";
 import LeaveEncashmentPage from "./Pages/LeaveEncashment/LeaveEncashmentPage";
 import GratuityPage from "./Pages/Gratuity/GratuityPage";
 import FnFManager from "./Pages/FnF/FnFManager";
+import LevelMaster from "./Pages/Hierarchy/LevelMaster";
 
 
 
@@ -63,6 +64,7 @@ const App: React.FC = () => {
       errorElement: <ErrorPage />,
       children: [
         { path: "", element: <Home /> },
+        { path: "level-master", element: <LevelMaster /> },
         { path: "employees", element: <EmployeeMaster /> },
         { path: "attendance", element: <AttendanceManagement /> },
         { path: "leave", element: <LeaveManagement /> },

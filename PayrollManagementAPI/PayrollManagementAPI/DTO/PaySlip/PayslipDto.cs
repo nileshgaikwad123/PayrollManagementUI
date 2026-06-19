@@ -3,10 +3,10 @@
     public class PayslipDto
     {
         // Company Details
-        public string CompanyName { get; set; } = "EMINENCE EQUIPMENTS PVT. LTD.";
-        public string CompanyAddress { get; set; } = "PLOT NO.C-22/1, CHAKAN INDUSTRIAL AREA,\nVILLAGE - BHAMBOLI, TALUKA - KHED,\nDISTRICT - PUNE (410 501)";
+        public string CompanyName { get; set; } = "Nucleosys Tech Pvt. Ltd";
+        public string CompanyAddress { get; set; } = "Office 409, Wall Street 24, Bengaluru - Mumbai Hwy, above McDonald's, Motiram Nagar, Warje, Pune, Maharashtra 411058";
 
-        public string Place { get; set; } = "Bholi, Chakan, Pune - 410 501";
+        public string Place { get; set; } = "Warje, Pune, 411058";
         // Payslip Header
         public string PayslipMonthYear { get; set; }
         public DateTime DateOfIssue { get; set; }

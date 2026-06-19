@@ -36,8 +36,9 @@ namespace PayrollManagementAPI.Model
 
         public int? DesignationID { get; set; }
         public int? ReportingTo { get; set; }
+        public int? LevelID { get; set; }
 
-        public string? UserId { get; set; }
+        public int? WeeklyOffMasterId { get; set; }
 
         public virtual WorkLocation WorkLocation { get; set; }
         public virtual Department Department { get; set; }
@@ -45,6 +46,12 @@ namespace PayrollManagementAPI.Model
 
         [ForeignKey("ReportingTo")]
         public virtual Employee ReportingToManager { get; set; }
+
+        [ForeignKey("LevelID")]
+        public virtual LevelMaster Level { get; set; }
+
+        [ForeignKey("WeeklyOffMasterId")]
+        public virtual WeeklyOffMaster WeeklyOffMaster { get; set; }
 
         public DateTime? DateOfLeaving { get; set; }
 

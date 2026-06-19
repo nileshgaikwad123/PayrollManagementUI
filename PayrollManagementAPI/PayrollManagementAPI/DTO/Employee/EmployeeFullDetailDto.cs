@@ -47,6 +47,9 @@ namespace PayrollManagementAPI.DTO.Employee
         public string WorkLocationName { get; set; }
         public string DepartmentName { get; set; }
         public string DesignationName { get; set; }
+
+        public int? LevelID { get; set; }
+        public string LevelName { get; set; }
         public string ReportingToName { get; set; }
         public bool IsActive { get; set; }
 

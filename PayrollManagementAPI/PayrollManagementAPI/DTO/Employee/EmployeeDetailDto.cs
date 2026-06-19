@@ -25,6 +25,9 @@ namespace PayrollManagementAPI.DTO.Employee
         public int? DesignationID { get; set; }
         public string? DesignationName { get; set; }
 
+        public int? LevelID { get; set; }
+        public string LevelName { get; set; }
+
         public int? ReportingTo { get; set; }
         public string? ReportingToName { get; set; }
         public string Role { get; set; }
@@ -33,4 +36,11 @@ namespace PayrollManagementAPI.DTO.Employee
         [DefaultValue(false)]
         public bool IsDeleted { get; set; }
     }
+
+    public class SetReportingDto
+    {
+        public int EmployeeId { get; set; }
+        public int ReportingToId { get; set; }
+    }
+
 }

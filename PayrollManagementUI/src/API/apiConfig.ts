@@ -1,5 +1,5 @@
-// const BASE_URL = "https://localhost:44363/api";
- const BASE_URL = "http://biometricapi.ncspms.in/api";
+const BASE_URL = "https://localhost:44363/api";
+//  const BASE_URL = "http://biometricapi.ncspms.in/api";
 
 export const API_ENDPOINTS = {
   BaseUrl: BASE_URL,
@@ -121,5 +121,6 @@ export const API_ENDPOINTS = {
   GetAcceptanceStatus: `${BASE_URL}/Policies/acceptance-status`,
   MyPolicyStatus: `${BASE_URL}/Policies/my-policy-status`,
 
-
+  Levels: `${BASE_URL}/level`,
+  SetEmployeeReporting: `${BASE_URL}/payroll-employees/set-reporting`,
 };

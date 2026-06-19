@@ -12,5 +12,6 @@ namespace PayrollManagementAPI.Services.Attendance
         Task MarkAbsenteesAsync();
 
         Task ProcessBulkAttendanceAsync(BulkAttendanceDto bulkDto);
+        Task HandleSinglePunchAsync(DateTime? targetDate = null);
     }
 }

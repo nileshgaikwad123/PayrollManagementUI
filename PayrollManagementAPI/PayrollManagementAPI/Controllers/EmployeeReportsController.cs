@@ -181,14 +181,14 @@ namespace PayrollManagementAPI.Controllers
         }
 
         [HttpGet("detailed-attendance-report")]
-        public async Task<IActionResult> GetDetailedAttendanceReport([FromQuery] int month, [FromQuery] int year, [FromQuery] int? employeeId, [FromQuery] string location = null)
+        public async Task<IActionResult> GetDetailedAttendanceReport([FromQuery] int month, [FromQuery] int year)
         {
             if (month < 1 || month > 12 || year < 2000)
             {
                 return BadRequest("Invalid month or year provided.");
             }
 
-            var reportData = await _employeeReportService.GenerateDetailedAttendanceReportAsync(month, year, employeeId, location);
+            var reportData = await _employeeReportService.GenerateDetailedAttendanceReportAsync(month, year);
 
             return Ok(reportData);
         }
