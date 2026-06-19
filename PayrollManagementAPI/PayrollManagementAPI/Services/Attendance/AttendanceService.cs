@@ -31,18 +31,36 @@ namespace PayrollManagementAPI.Services.Attendance
             string cleanedId = biometricId.TrimStart('0');
             var employee = await _context.Employees.FirstOrDefaultAsync(e => e.EmployeeCode == cleanedId && e.IsActive);
 
-            if (employee == null) return;
+            if (employee == null)
+            {
+                _logger.LogWarning("Employee not found for BiometricId: {Id}", biometricId);
+                throw new Exception("Invalid Employee Code");
+            }
+
 
             var punchDate = punchTime.Date;
             var existingRecord = await _context.Tbl_Attendance
                                                .FirstOrDefaultAsync(a => a.EmployeeID == employee.ID && a.Date == punchDate);
-
+            if (existingRecord != null && existingRecord.OutTime != null)
+            {
+                throw new Exception("Attendance already completed for today");
+            }
             var createDto = new CreateAttendanceDto
             {
                 EmployeeId = employee.ID,
                 Date = punchDate,
             };
 
+            //if (createDto.Date > DateTime.Today)
+            //{
+            //    throw new Exception("Cannot mark attendance for future date");
+            //}
+            if (punchTime > DateTime.Now)
+            {
+                _logger.LogWarning("Future punch attempt. EmployeeId: {EmpId}, PunchTime: {PunchTime}", createDto.EmployeeId, punchTime);
+
+                throw new InvalidOperationException("Punch time cannot be in future");
+            }
             if (existingRecord == null)
             {
                 createDto.InTime = punchTime;
@@ -58,6 +76,10 @@ namespace PayrollManagementAPI.Services.Attendance
                 createDto.OutTime = punchTime;
                 createDto.OutDeviceID = deviceId;
                 createDto.Notes = existingRecord.Notes + $" | Out from Device: {deviceId}";
+                if (createDto.OutTime < createDto.InTime)
+                {
+                    throw new Exception("OutTime cannot be before InTime");
+                }
             }
 
             await AddManualAttendanceAsync(createDto);
@@ -68,75 +90,92 @@ namespace PayrollManagementAPI.Services.Attendance
         public async Task<AttendanceRecordDto> AddManualAttendanceAsync(CreateAttendanceDto createDto)
         {
             _logger.LogInformation("Attempting to add/update manual attendance for EmployeeId: {EmployeeId}", createDto.EmployeeId);
-            string halfDayReason = null;
 
-            var calculatedStatus = createDto.Status;
+string halfDayReason = null;
+            var calculatedStatus = AttendanceStatus.Present; // default
+            if (createDto.InTime.HasValue && createDto.OutTime.HasValue &&
+    createDto.OutTime < createDto.InTime)
+            {
+                throw new Exception("OutTime cannot be before InTime");
+            }
+            if (createDto.Date.Date > DateTime.Today)
+            {
+                _logger.LogWarning("Manual attendance attempted for future date: {Date}", createDto.Date);
+
+                throw new InvalidOperationException("Cannot mark attendance for future date");
+            }
 
             if (createDto.InTime.HasValue)
             {
                 var date = createDto.Date.Date;
-                var gracePeriodEndTime = date.AddHours(9).AddMinutes(11);
-                var halfDayCutoffTime = date.AddHours(10);
                 var punchInTime = createDto.InTime.Value;
 
+                var gracePeriodEndTime = date.AddHours(10).AddMinutes(15); // 10:15
+                var halfDayCutoffTime = date.AddHours(10).AddMinutes(30);  // 10:30
+
+                // AFTER 10:30 → HALF DAY
                 if (punchInTime > halfDayCutoffTime)
                 {
                     calculatedStatus = AttendanceStatus.HalfDay;
-                    halfDayReason = "arriving after the half-day cut-off time (10:00 AM)";
-                    // Because we set 'calculatedStatus' here and save it, 
-                    // this day will be ignored by CheckForThirdLateInMonth in future calls.
+                    halfDayReason = "arriving after 10:30 AM";
                 }
-                // RULE 2: Late Arrival (9:11 AM - 10:00 AM)
-                else if (punchInTime >= gracePeriodEndTime)
-                {
-                    // Only check for the 3rd late mark if they haven't already hit the 10 AM cutoff
-                    bool isThirdLateInMonth = await CheckForThirdLateInMonth(createDto.EmployeeId, date);
 
-                    if (isThirdLateInMonth)
+                // BETWEEN 10:15–10:30 → LATE
+                else if (punchInTime >= gracePeriodEndTime && punchInTime <= halfDayCutoffTime)
+                {
+                    bool isThirdLate = await CheckForThirdLateInMonth(createDto.EmployeeId, date);
+
+                    if (isThirdLate)
                     {
                         calculatedStatus = AttendanceStatus.HalfDay;
-                        halfDayReason = "3rd late mark in this month";
+                        halfDayReason = "3rd late in this month";
                     }
                     else
                     {
-                        calculatedStatus = AttendanceStatus.Present; // This counts as a late mark for next time
+                        calculatedStatus = AttendanceStatus.Present; // still present but late
                     }
                 }
+                // BEFORE 10:15 → PRESENT
                 else
                 {
                     calculatedStatus = AttendanceStatus.Present;
                 }
             }
 
-            //new added by durgesh
-
-            if (createDto.OutTime.HasValue && calculatedStatus == AttendanceStatus.Present)
+            // OUT BEFORE 7 PM → HALF DAY (ALWAYS CHECK)
+            if (createDto.OutTime.HasValue)
             {
                 var date = createDto.Date.Date;
-                // 17:00:00 is the cutoff. Any time before this (i.e., up to 16:59:59) is a half day.
-                var earlyOutCutoffTime = date.AddHours(17);
-                var punchOutTime = createDto.OutTime.Value;
+                var earlyOutCutoffTime = date.AddHours(19); // 7:00 PM
 
-                if (punchOutTime < earlyOutCutoffTime)
+                if (createDto.OutTime.Value < earlyOutCutoffTime)
                 {
                     calculatedStatus = AttendanceStatus.HalfDay;
-                    // Set the reason for the notification helper
-                    var earlyOutReason = "leaving before the required time (5:00 PM)";
-                    halfDayReason = (halfDayReason != null) ? $"{halfDayReason} & {earlyOutReason}" : earlyOutReason;
+
+                    var earlyOutReason = "leaving before 7:00 PM";
+                    halfDayReason = (halfDayReason != null)
+                        ? $"{halfDayReason} & {earlyOutReason}"
+                        : earlyOutReason;
                 }
             }
 
             Model.Attendance savedAttendance;
-            var existingRecord = await _context.Tbl_Attendance.FirstOrDefaultAsync(a => a.EmployeeID == createDto.EmployeeId && a.Date.Date == createDto.Date.Date);
 
+            var existingRecord = await _context.Tbl_Attendance
+                .FirstOrDefaultAsync(a => a.EmployeeID == createDto.EmployeeId && a.Date.Date == createDto.Date.Date);
+            if (existingRecord != null && existingRecord.OutTime != null && createDto.OutTime != null)
+            {
+                throw new Exception("Attendance already completed for this date");
+            }
             if (existingRecord != null)
             {
                 existingRecord.InTime = createDto.InTime ?? existingRecord.InTime;
                 existingRecord.OutTime = createDto.OutTime;
                 existingRecord.InDeviceID = createDto.InDeviceID ?? existingRecord.InDeviceID;
                 existingRecord.OutDeviceID = createDto.OutDeviceID;
-                existingRecord.Status = calculatedStatus; // Save physical status (Present/HalfDay) to DB
+                existingRecord.Status = calculatedStatus;
                 existingRecord.Notes = createDto.Notes;
+
                 await _attendanceRepository.Update(existingRecord);
                 savedAttendance = existingRecord;
             }
@@ -153,6 +192,7 @@ namespace PayrollManagementAPI.Services.Attendance
                     Status = calculatedStatus,
                     Notes = createDto.Notes
                 };
+
                 await _attendanceRepository.Create(attendance);
                 savedAttendance = attendance;
             }
@@ -161,15 +201,15 @@ namespace PayrollManagementAPI.Services.Attendance
             {
                 await _notificationHelper.SendManagerNotificationAsync(
                     createDto.EmployeeId,
-                    $"attendance being marked as a Half-Day for {createDto.Date:dd-MMM-yyyy} due to {halfDayReason}"
+                    $"attendance marked as Half-Day on {createDto.Date:dd-MMM-yyyy} due to {halfDayReason}"
                 );
             }
 
             await ProcessAttendanceForLeaveCredits(savedAttendance);
 
-            // Fetch DTO and check for Outdoor Duty to ensure return object has correct status
             return await GetMappedRecordByIdAsync(savedAttendance.Id);
-        }
+
+}
 
         //private async Task<bool> CheckForThirdLateInMonth(int employeeId, DateTime currentDate)
         //{
@@ -193,12 +233,15 @@ namespace PayrollManagementAPI.Services.Attendance
 
         private async Task<bool> CheckForThirdLateInMonth(int employeeId, DateTime currentDate)
         {
-            var gracePeriodEndTime = new TimeSpan(9, 11, 0);
-            var halfDayCutoffTime = new TimeSpan(10, 0, 0); // 10:00 AM
+            //var gracePeriodEndTime = new TimeSpan(9, 11, 0);
+            //var halfDayCutoffTime = new TimeSpan(10, 0, 0); // 10:00 AM
+            var gracePeriodEndTime = new TimeSpan(10, 15, 0); // 10:15
+            var halfDayCutoffTime = new TimeSpan(10, 30, 0); // must match above
             var startOfMonth = new DateTime(currentDate.Year, currentDate.Month, 1);
             var endOfMonth = startOfMonth.AddMonths(1).AddDays(-1);
 
             // Count records where the person arrived between 9:11 and 10:00.
+            // Count records where employee arrived between 10:15 AM and 10:30 AM
             // We count them REGARDLESS of status so the counter actually moves forward.
             var lateCount = await _context.Tbl_Attendance
                 .Where(a => a.EmployeeID == employeeId
@@ -252,14 +295,14 @@ namespace PayrollManagementAPI.Services.Attendance
                 .Replace(" ", "")
                 .ToLower();
 
-            // ✅ KWT → Sunday
+            // KWT → Sunday
             if (attendance.Date.DayOfWeek == DayOfWeek.Sunday && locationName.Contains("kwt"))
             {
                 potentialCredit = 1.0m;
                 reason = "Worked on Sunday (KWT Only)";
             }
 
-            // ✅ Plant1 / Plant2 → Thursday
+            // Plant1 / Plant2 → Thursday
             else if (
                 (locationName.Contains("plant1") || locationName.Contains("plant2")) &&
                 attendance.Date.DayOfWeek == DayOfWeek.Thursday
@@ -270,7 +313,9 @@ namespace PayrollManagementAPI.Services.Attendance
             }
             else if (attendance.InTime.HasValue && attendance.OutTime.HasValue)
             {
-                var shiftEndTime = attendance.Date.Date.AddHours(17).AddMinutes(30);
+                //var shiftEndTime = attendance.Date.Date.AddHours(17).AddMinutes(30);
+                var shiftEndTime = attendance.Date.Date.AddHours(19);
+
                 if (attendance.OutTime.Value > shiftEndTime)
                 {
                     var overtimeDuration = attendance.OutTime.Value - shiftEndTime;
@@ -429,9 +474,9 @@ namespace PayrollManagementAPI.Services.Attendance
 
         private static AttendanceRecordDto MapToDto(Model.Attendance attendance, bool isOutdoor = false)
         {
-            var shiftStartTime = attendance.Date.Date.AddHours(9);
-            var shiftEndTime = attendance.Date.Date.AddHours(17).AddMinutes(30);
-            var gracePeriodEndTime = attendance.Date.Date.AddHours(9).AddMinutes(11);
+            var shiftStartTime = attendance.Date.Date.AddHours(10);
+            var shiftEndTime = attendance.Date.Date.AddHours(19); // 7 PM
+            var gracePeriodEndTime = attendance.Date.Date.AddHours(10).AddMinutes(15);
             var standardWorkDuration = shiftEndTime - shiftStartTime;
             var halfDayWorkThreshold = TimeSpan.FromHours(5);
 
@@ -472,7 +517,8 @@ namespace PayrollManagementAPI.Services.Attendance
 
                 if (!isOutdoor && totalWorkTime < halfDayWorkThreshold) { dto.Status = "Half Day"; }
             }
-            else if (attendance.InTime.HasValue)
+            //else if (attendance.InTime.HasValue)
+            else if (attendance.InTime.HasValue && attendance.Status == AttendanceStatus.Present)
             {
                 dto.OutTime = null;
                 dto.TotalHours = null;
@@ -654,7 +700,35 @@ namespace PayrollManagementAPI.Services.Attendance
                 await _context.SaveChangesAsync();
             }
         }
+        public async Task HandleSinglePunchAsync(DateTime? targetDate = null)
+        {
+            var dateToProcess = targetDate ?? DateTime.Today;
 
+            var singlePunchRecords = await _context.Tbl_Attendance
+                .Where(a =>
+                    a.Date.Date == dateToProcess.Date &&
+                    !a.IsDeleted)
+                .ToListAsync();
+
+            foreach (var record in singlePunchRecords)
+            {
+                // CASE 1: IN present but OUT missing
+                if (record.InTime != null && record.OutTime == null)
+                {
+                    record.Status = AttendanceStatus.HalfDay;
+                    record.Notes = (record.Notes ?? "") + " | Single punch (IN only)";
+                }
+
+                // CASE 2: OUT present but IN missing
+                else if (record.InTime == null && record.OutTime != null)
+                {
+                    record.Status = AttendanceStatus.Absent;
+                    record.Notes = (record.Notes ?? "") + " | Invalid punch (OUT only)";
+                }
+            }
+
+            await _context.SaveChangesAsync();
+        }
         public async Task ProcessBulkAttendanceAsync(BulkAttendanceDto bulkDto)
         {
             if (bulkDto.ToDate < bulkDto.FromDate)
@@ -664,6 +738,14 @@ namespace PayrollManagementAPI.Services.Attendance
 
             var currentDate = bulkDto.FromDate.Date;
             var endDate = bulkDto.ToDate.Date;
+            if (!await _context.Employees.AnyAsync(e => e.ID == bulkDto.EmployeeId))
+            {
+                throw new Exception("Invalid EmployeeId");
+            }
+            if (bulkDto.FromDate > DateTime.Today)
+            {
+                throw new Exception("Future date not allowed");
+            }
 
             // Iterate through each day in the range
             while (currentDate <= endDate)
@@ -706,6 +788,9 @@ namespace PayrollManagementAPI.Services.Attendance
 
                 currentDate = currentDate.AddDays(1);
             }
+
         }
+       
     }
+
 }

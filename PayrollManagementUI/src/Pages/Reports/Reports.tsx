@@ -182,7 +182,7 @@ const generateAttendancePDF = (data: MonthlyAttendanceReportData[], monthYear: {
   doc.setFontSize(18);
   doc.setTextColor(46, 172, 179); // Teal color
   doc.setFont("helvetica", "bold");
-  doc.text("Eminence Equipments", margin, 40); // Company Name
+  doc.text("Ncs ", margin, 40); // Company Name
 
   doc.setFontSize(12);
   doc.setTextColor(100); // Grey
@@ -310,7 +310,7 @@ const MonthlyAttendanceDetailReport: React.FC<{
       </div>
 
       <div className="flex justify-between items-center text-sm mb-4 px-2 py-1 border-y">
-         <div><strong>Company:</strong> Eminence Equipments</div>
+         <div><strong>Company:</strong> Ncs </div>
          {/* <div><strong>Department:</strong> Default</div> */}
          <div className="text-xs"><strong>Printed On:</strong> {format(new Date(), 'MMM dd, yyyy HH:mm')}</div>
       </div>

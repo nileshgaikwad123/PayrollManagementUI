@@ -711,7 +711,7 @@ import React, { useState, useEffect } from "react";
 import { toast } from "sonner";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-import logo from "../../assets/eminencee_logo.png"; // Ensure this path is correct
+import logo from "../../assets/Ncs_Logo.png"; // Ensure this path is correct
 import {
   Calculator,
   Save,

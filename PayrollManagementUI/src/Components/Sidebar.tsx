@@ -26,7 +26,7 @@ import {
   Award,
   
 } from "lucide-react";
-import MainLogo from "../assets/eminencee.png";
+import Ncs_Logo from "../assets/Ncs_Logo.png";
 import { NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState, type JSX } from "react";
 import { usePermissions } from "../hooks/usePermissions";
@@ -61,6 +61,7 @@ import { usePermissions } from "../hooks/usePermissions";
 
 const mainMenuLinks = [
   { icon: <Home />, label: "Dashboard", to: "/", formName: "Dashboard", color: "text-sky-500" },
+  { icon: <Building />, label: "Hierarchy", to: "/level-master", formName: "LevelMaster", color: "text-purple-500" },
   { icon: <Users />, label: "Employee Master", to: "/employees", formName: "Employee", color: "text-orange-500" },
   { icon: <Clock />, label: "Attendance", to: "/attendance", formName: "Attendance", color: "text-amber-500" },
   { icon: <CalendarCheck />, label: "Leave Management", to: "/leave", formName: "LeaveManagement", color: "text-violet-500" },
@@ -548,7 +549,7 @@ const Sidebar = ({ isOpen }: SidebarProps) => {
 
       {/* Logo Section */}
       {/* <div className="flex items-center gap-2 p-4 border-b border-gray-200 h-16 shrink-0">
-        <img src={MainLogo} alt="PayrollPro Logo" className="h-10 w-10" />
+        <img src={Ncs_Logo} alt="PayrollPro Logo" className="h-10 w-10" />
         {isOpen && (
           <div>
             <p className="font-semibold text-gray-800">Payroll</p>
@@ -558,7 +559,7 @@ const Sidebar = ({ isOpen }: SidebarProps) => {
       </div> */}
 
       {/* <div className="flex items-center gap-2 p-4 border-b border-white/20 h-16 shrink-0">
-  <img src={MainLogo} alt="PayrollPro Logo" className="h-10 w-10" />
+  <img src={Ncs_Logo} alt="PayrollPro Logo" className="h-10 w-10" />
   {isOpen && (
     <div>
       <p className="font-semibold text-white">Payroll</p>
@@ -568,7 +569,7 @@ const Sidebar = ({ isOpen }: SidebarProps) => {
 </div> */}
 
 <div className="flex items-center gap-2 p-4 border-b border-b-[#2eacb3] h-15 shrink-0">
-  <img src={MainLogo} alt="PayrollPro Logo" className="h-10 w-10" />
+  <img src={Ncs_Logo} alt="PayrollPro Logo" className="h-10 w-15" />
   {isOpen && (
     <div>
       <p className="font-semibold text-gray-800">Payroll</p>

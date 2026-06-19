@@ -14,16 +14,13 @@ import {
   Edit3,
   Check,
   Percent,
-  IndianRupee,
 } from "lucide-react";
 
 import {
   getDepartments,
   getDesignations,
-  getEmployeesByRole,
   getRoles,
   getWorkLocations,
-  type EmployeeSelectItem,
   type MasterDataItem,
   type Role,
 } from "../../Services/MasterDataService";
@@ -33,7 +30,6 @@ import {
   updateEmployee,
   type UpdateEmployeePayload,
   type EmployeeDetail,
-  getEmployeesByRoleAndDepartment,
 } from "./Services/EmployeeService";
 import {
   getStatutoryDetailsByEmployeeId,
@@ -61,7 +57,7 @@ import {
   type PFDetails,
 } from "./Services/EmployeePFService";
 import { useUserRole } from "../../hooks/useUserRole";
-import { getTDSDetailsByEmployeeId, upsertTDSDetails, type TDSDetails } from "./Services/EmployeeTDSService";
+import { getLevels, type Level } from "../Hierarchy/Services/LevelService";
 
 const formatDateForInput = (dateString?: string) => {
   if (!dateString) return "";
@@ -72,13 +68,17 @@ interface EditEmployeeModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
-  employeeId: number | null;  
+  employeeId: number | null;
 }
 
-type Tab = "personal" | "statutory" | "documents" | "bank" | "pfCalculation"  | "tds";
+type Tab = "personal" | "statutory" | "documents" | "bank" | "pfCalculation";
 
 type PersonalDetailsState = Partial<
-  Omit<EmployeeDetail, "dateOfBirth"  | "dateOfLeaving"> & { dateOfBirth: string; dateOfLeaving?: string; role?: string }
+  Omit<EmployeeDetail, "dateOfBirth" | "dateOfLeaving"> & {
+    dateOfBirth: string;
+    dateOfLeaving?: string;
+    role?: string;
+  }
 >;
 
 const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
@@ -87,14 +87,14 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
   onSuccess,
   employeeId,
 }) => {
-   const userRole = useUserRole();
-   const canEditEmployeeCode = userRole === 'Admin' || userRole === 'HR';
+  const userRole = useUserRole();
+  const canEditEmployeeCode = userRole === "Admin" || userRole === "HR";
   const [activeTab, setActiveTab] = useState<Tab>("personal");
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [fileInputKey, setFileInputKey] = useState(Date.now());
   const [personalDetails, setPersonalDetails] = useState<PersonalDetailsState>(
-    {}
+    {},
   );
   const [statutoryDetails, setStatutoryDetails] = useState<
     Partial<StatutoryDetails>
@@ -102,7 +102,6 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
   const [bankDetails, setBankDetails] = useState<Partial<BankDetails>>({});
   const [documents, setDocuments] = useState<EmployeeDocument[]>([]);
   const [pfDetails, setPfDetails] = useState<Partial<PFDetails>>({});
-  const [tdsDetails, setTdsDetails] = useState<Partial<TDSDetails>>({});
 
   const [newDocumentName, setNewDocumentName] = useState("");
   const [newDocumentFile, setNewDocumentFile] = useState<File | null>(null);
@@ -112,14 +111,10 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
   const [designations, setDesignations] = useState<MasterDataItem[]>([]);
   const [roles, setRoles] = useState<Role[]>([]);
 
-  const [reportingManagers, setReportingManagers] = useState<
-    EmployeeSelectItem[]
-  >([]);
-  const [reportingToLabel, setReportingToLabel] = useState("Reporting To");
-
   const [editingDocId, setEditingDocId] = useState<number | null>(null);
   const [editingDocName, setEditingDocName] = useState<string>("");
   const editInputRef = useRef<HTMLInputElement>(null);
+  const [levels, setLevels] = useState<Level[]>([]);
 
   useEffect(() => {
     if (editingDocId !== null && editInputRef.current) {
@@ -141,39 +136,41 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
         bank,
         docs,
         pf,
-        tds,
         locations,
         depts,
         desigs,
         rolesData,
+        levelData,
       ] = await Promise.all([
         getEmployeeById(employeeId),
         getStatutoryDetailsByEmployeeId(employeeId),
         getBankDetailsByEmployeeId(employeeId),
         getDocumentsByEmployeeId(employeeId),
         getPFDetailsByEmployeeId(employeeId),
-        getTDSDetailsByEmployeeId(employeeId),
         getWorkLocations(),
         getDepartments(),
         getDesignations(),
         getRoles(),
+        getLevels(),
       ]);
 
       setPersonalDetails({
         ...personal,
         dateOfBirth: formatDateForInput(personal.dateOfBirth),
-         dateOfLeaving: personal.dateOfLeaving ? formatDateForInput(personal.dateOfLeaving) : "",
+        dateOfLeaving: personal.dateOfLeaving
+          ? formatDateForInput(personal.dateOfLeaving)
+          : "",
         role: personal.role || "",
       });
       setStatutoryDetails(statutory || { employeeID: employeeId });
       setBankDetails(bank || { employeeID: employeeId });
       setDocuments(docs);
       setPfDetails(pf || { employeeID: employeeId });
-      setTdsDetails(tds || { employeeID: employeeId, tdsAmount: 0 });
       setWorkLocations(locations);
       setDepartments(depts);
       setDesignations(desigs);
       setRoles(rolesData);
+      setLevels(levelData);
     } catch {
       toast.error("Failed to load employee data.");
       onClose();
@@ -189,50 +186,12 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
     }
   }, [isOpen, employeeId, fetchAllData]);
 
-   useEffect(() => {
-    const fetchManagers = async () => {
-      const { role, departmentID } = personalDetails;
-
-      if (!role || !departmentID) {
-        setReportingManagers([]);
-        setReportingToLabel("Reporting To");
-        return;
-      }
-
-      try {
-        let managers: EmployeeSelectItem[] = [];
-
-        if (role === "Employee") {
-          setReportingToLabel("Reporting To (HR)");
-          managers = await getEmployeesByRoleAndDepartment("HR", Number(departmentID));
-        
-        } else if (role === "HR") {
-          setReportingToLabel("Reporting To (Admin)");
-          managers = await getEmployeesByRole("Admin");
-        
-        } else {
-          setReportingToLabel("Reporting To");
-        }
-
-        setReportingManagers(managers);
-
-      } catch (error) {
-        console.error("Failed to fetch reporting managers", error);
-        toast.error("Failed to load list of available managers.");
-      }
-    };
-
-    if (isOpen && !isLoading) {
-      fetchManagers();
-    }
-  }, [isOpen, isLoading, personalDetails.role, personalDetails.departmentID, personalDetails]); 
-
   if (!isOpen) return null;
 
   const handlePersonalChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
     const { name, value, type } = e.target;
     const isCheckbox = type === "checkbox";
@@ -242,7 +201,7 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
       const updated = { ...prev, [name]: isCheckbox ? checkedValue : value };
 
       if (name === "role" && value !== prev.role) {
-        // updated.reportingTo = null; // Uncomment if you want to force re-selection
+        // updated.reportingTo = null;
       }
       return updated;
     });
@@ -265,9 +224,9 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
     setIsSaving(true);
     try {
       const payload: UpdateEmployeePayload = {
-         employeeCode: personalDetails.employeeCode || "",
+        employeeCode: personalDetails.employeeCode || "",
         firstName: personalDetails.firstName!,
-        middleName: personalDetails.middleName || undefined, 
+        middleName: personalDetails.middleName || undefined,
         lastName: personalDetails.lastName!,
         dateOfBirth: personalDetails.dateOfBirth!,
         gender: personalDetails.gender!,
@@ -276,11 +235,9 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
         workLocationID: Number(personalDetails.workLocationID),
         departmentID: Number(personalDetails.departmentID),
         designationID: Number(personalDetails.designationID),
-        reportingTo: personalDetails.reportingTo
-          ? Number(personalDetails.reportingTo)
-          : null,
+        levelID: Number(personalDetails.levelID),
         isActive: personalDetails.isActive || false,
-         dateOfLeaving: personalDetails.dateOfLeaving || null,
+        dateOfLeaving: personalDetails.dateOfLeaving || null,
         role: personalDetails.role,
       };
       await updateEmployee(employeeId, payload);
@@ -337,7 +294,7 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
 
         await updateBankDetails(
           bankDetails.id,
-          updatePayload as Omit<BankDetails, "id" | "employeeID">
+          updatePayload as Omit<BankDetails, "id" | "employeeID">,
         );
 
         toast.success("Bank details updated successfully.");
@@ -368,28 +325,13 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
     }
   };
 
-  // const handlePfChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  //   setPfDetails((prev) => ({
-  //     ...prev,
-  //     [e.target.name]: e.target.value,
-  //   }));
-  // };
-
   const handlePfChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  const { name, value, type, checked } = e.target;
-  setPfDetails((prev) => ({
-    ...prev,
-    [name]: type === "checkbox" ? checked : value,
-  }));
-  };
-
-    const handleTdsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setTdsDetails((prev) => ({
+    const { name, value, type, checked } = e.target;
+    setPfDetails((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
-
 
   const handleSavePf = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -414,26 +356,6 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
       setIsSaving(false);
     }
   };
-
-   const handleSaveTds = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (!employeeId) return;
-  setIsSaving(true);
-  try {
-    await upsertTDSDetails({
-      employeeID: employeeId,
-      tdsAmount: Number(tdsDetails.tdsAmount || 0),
-    });
-    toast.success("TDS details saved successfully.");
-  } catch (error: unknown) { 
-    const errorMessage =
-      error instanceof Error ? error.message : "Failed to save TDS details.";
-    toast.error(errorMessage);
-  } finally {
-    setIsSaving(false);
-  }
-};
-
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files ? e.target.files[0] : null;
@@ -545,7 +467,7 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
               name="employeeCode"
               value={personalDetails.employeeCode || ""}
               onChange={handlePersonalChange}
-               disabled={!canEditEmployeeCode} 
+              disabled={!canEditEmployeeCode}
             />
             <InputField
               label="First Name"
@@ -554,7 +476,7 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
               onChange={handlePersonalChange}
               required
             />
-             <InputField
+            <InputField
               label="Middle Name"
               name="middleName"
               value={personalDetails.middleName || ""}
@@ -662,30 +584,27 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
               ))}
             </SelectField>
 
-            {/* Reporting To Dropdown */}
             <SelectField
-              label={reportingToLabel}
-              name="reportingTo"
-              value={personalDetails.reportingTo || ""}
+              label="Level"
+              name="levelID"
+              value={personalDetails.levelID || ""}
               onChange={handlePersonalChange}
+              required
             >
-              <option value="">Select Reporting Manager</option>
-              {reportingManagers
-                .filter((mgr) => mgr.id !== employeeId)
-                .map((mgr) => (
-                  <option key={mgr.id} value={mgr.id}>
-                    {mgr.fullName}
-                  </option>
-                ))}
+              <option value="">Select level</option>
+              {levels.map((level) => (
+                <option key={level.id} value={level.id}>
+                  {level.levelOrder} ({level.levelName})
+                </option>
+              ))}
             </SelectField>
-            
-              <InputField
+
+            <InputField
               label="Date of Leaving"
               name="dateOfLeaving"
               type="date"
               value={personalDetails.dateOfLeaving || ""}
               onChange={handlePersonalChange}
-              // Optional: You can make it red to indicate it's for resignation
               className="w-full p-2 border border-red-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-red-500"
             />
 
@@ -942,68 +861,51 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
             className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <InputField
-              label="PF Deduction (%)"
-              name="pfDeductionPercentage"
-              type="number"
-              placeholder="e.g., 12.00"
-              value={pfDetails.pfDeductionPercentage || ""}
-              onChange={handlePfChange}
-              required
-              step="0.01"
-              min="0"
-              max="100"
-            />
+              <InputField
+                label="PF Deduction (%)"
+                name="pfDeductionPercentage"
+                type="number"
+                placeholder="e.g., 12.00"
+                value={pfDetails.pfDeductionPercentage || ""}
+                onChange={handlePfChange}
+                required
+                step="0.01"
+                min="0"
+                max="100"
+              />
             </div>
 
             <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-        <div className="flex items-start gap-3">
-          <div className="flex items-center h-5">
-            <input
-              id="isCappedAt15k"
-              name="isCappedAt15k"
-              type="checkbox"
-              checked={pfDetails.isCappedAt15k || false}
-              onChange={handlePfChange}
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer"
-            />
-          </div>
-          <div className="text-sm">
-            <label htmlFor="isCappedAt15k" className="font-medium text-gray-700 cursor-pointer">
-              Limit PF Deduction to ₹15,000 Wage Ceiling
-            </label>
-            <p className="text-gray-500">
-              If enabled, PF will be calculated on a maximum salary of ₹15,000, 
-              even if the Gross/Basic salary is higher.
-            </p>
-          </div>
-        </div>
-      </div>
+              <div className="flex items-start gap-3">
+                <div className="flex items-center h-5">
+                  <input
+                    id="isCappedAt15k"
+                    name="isCappedAt15k"
+                    type="checkbox"
+                    checked={pfDetails.isCappedAt15k || false}
+                    onChange={handlePfChange}
+                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer"
+                  />
+                </div>
+                <div className="text-sm">
+                  <label
+                    htmlFor="isCappedAt15k"
+                    className="font-medium text-gray-700 cursor-pointer"
+                  >
+                    Limit PF Deduction to ₹15,000 Wage Ceiling
+                  </label>
+                  <p className="text-gray-500">
+                    If enabled, PF will be calculated on a maximum salary of
+                    ₹15,000, even if the Gross/Basic salary is higher.
+                  </p>
+                </div>
+              </div>
+            </div>
 
             <SaveChangesButton isSaving={isSaving} />
           </form>
         );
-      case "tds":
-        return (
-          <form onSubmit={handleSaveTds} className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <InputField
-              label="Monthly TDS Amount (₹)"
-              name="tdsAmount"
-              type="number"
-              placeholder="0.00"
-              value={tdsDetails.tdsAmount ?? ""}
-              onChange={handleTdsChange}
-              required
-              min="0"
-            />
-            <div className="md:col-span-2">
-              <p className="text-xs text-gray-500 italic">
-                * This fixed amount will be deducted as TDS during monthly payroll processing.
-              </p>
-            </div>
-            <SaveChangesButton isSaving={isSaving} />
-          </form>
-        );
+
       default:
         return null;
     }
@@ -1030,8 +932,8 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
 
       setDocuments((docs) =>
         docs.map((d) =>
-          d.id === docId ? { ...d, documentName: editingDocName } : d
-        )
+          d.id === docId ? { ...d, documentName: editingDocName } : d,
+        ),
       );
 
       handleCancelEdit();
@@ -1085,16 +987,16 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
             onClick={setActiveTab}
           />
 
-          {(userRole === 'Admin' || userRole === 'HR') && (
+          {(userRole === "Admin" || userRole === "HR") && (
             <>
-            <TabButton
-              icon={<Percent size={18} />}
-              label="PF Calculation"
-              tabName="pfCalculation"
-              activeTab={activeTab}
-              onClick={setActiveTab}
-            />
-           <TabButton icon={<IndianRupee size={18} />} label="TDS" tabName="tds" activeTab={activeTab} onClick={setActiveTab} /> 
+              <TabButton
+                icon={<Percent size={18} />}
+                label="PF Calculation"
+                tabName="pfCalculation"
+                activeTab={activeTab}
+                onClick={setActiveTab}
+              />
+              {/* <TabButton icon={<IndianRupee size={18} />} label="TDS" tabName="tds" activeTab={activeTab} onClick={setActiveTab} /> */}
             </>
           )}
         </div>

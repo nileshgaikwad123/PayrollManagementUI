@@ -12,6 +12,15 @@ export interface EmployeeSelectItem {
    plant: string;
 }
 
+export interface EmployeeLevelSelectItem {
+  id: number;
+  fullName: string;
+  levelID: number;
+  levelName: string;
+  empName: string;
+  levelOrder: number;
+}
+
 export interface Role {
   id: string;
   name: string;
@@ -84,6 +93,14 @@ export const getEmployeeSelectionList = async (): Promise<
   );
   return response.data;
 };
+export const getEmployeeLevelSelectionList = async (): Promise<
+  EmployeeLevelSelectItem[]
+> => {
+  const response = await apiClient.get<EmployeeLevelSelectItem[]>(
+    API_ENDPOINTS.EmployeeSelectionList,
+  );
+  return response.data;
+};
 
 export const getEmployeesByRole = async (
   role: string
@@ -98,5 +115,20 @@ export const getExpenseTypes = async (): Promise<ExpenseTypeItem[]> => {
   const response = await apiClient.get<ExpenseTypeItem[]>(
     API_ENDPOINTS.ExpenseType
   );
+  return response.data;
+};
+
+export const setEmployeeReporting = async (
+  employeeId: number,
+  reportingToId: number,
+): Promise<string> => {
+  const response = await apiClient.put<string>(
+    API_ENDPOINTS.SetEmployeeReporting,
+    {
+      employeeId,
+      reportingToId,
+    },
+  );
+
   return response.data;
 };

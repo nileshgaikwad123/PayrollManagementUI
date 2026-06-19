@@ -135,13 +135,13 @@ interface CreateCompanyProfileProps {
 
 // Interface for the DTO
 interface CompanyProfileDTO {
-    companyName: string;
-    address: string;
-    pan: string;
-    tan: string;
-    cit_TDS_Address: string;
-    signatoryName: string;
-    signatoryDesignation: string;
+  companyName: string;
+  address: string;
+  pan: string;
+  tan: string;
+  cittdsAddress: string;
+  signatoryName: string;
+  signatoryDesignation: string;
 }
 
 // Reusable InputField component styled to match your reference
@@ -181,7 +181,7 @@ const CreateCompanyProfile: React.FC<CreateCompanyProfileProps> = ({ isOpen, onC
       address: "",
       pan: "",
       tan: "",
-      cit_TDS_Address: "",
+      cittdsAddress: "",
       signatoryName: "",
       signatoryDesignation: "",
   });
@@ -289,9 +289,9 @@ const CreateCompanyProfile: React.FC<CreateCompanyProfileProps> = ({ isOpen, onC
                 <div className="md:col-span-2">
                      <TextareaField
                         label="CIT (TDS) Address"
-                        name="cit_TDS_Address"
+                        name="cittdsAddress"
                         placeholder="Enter CIT (TDS) Address"
-                        value={formData.cit_TDS_Address}
+                        value={formData.cittdsAddress}
                         onChange={handleChange}
                         rows={3}
                         required

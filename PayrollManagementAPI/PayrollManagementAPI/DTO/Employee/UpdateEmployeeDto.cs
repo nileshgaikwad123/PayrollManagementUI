@@ -16,6 +16,8 @@ namespace PayrollManagementAPI.DTO.Employee
         public int? WorkLocationID { get; set; }
         public int? DepartmentID { get; set; }
         public int? DesignationID { get; set; }
+
+        public int? LevelID { get; set; }
         public int? ReportingTo { get; set; }
         public int? ReportingDate { get; set; }
         public bool IsActive { get; set; }

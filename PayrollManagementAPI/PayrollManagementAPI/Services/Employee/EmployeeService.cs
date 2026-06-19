@@ -47,8 +47,10 @@ namespace PayrollManagementAPI.Services.Employee
 
             var query = _context.Employees
                 .Include(e => e.WorkLocation)
+                .Include(e => e.Level)
                 .Include(e => e.Department)
                 .Include(e => e.Designation)
+                .Include(e => e.Level)
                 .Include(e => e.ReportingToManager)
                 .Where(e => e.IsDeleted == false);
 
@@ -61,7 +63,7 @@ namespace PayrollManagementAPI.Services.Employee
                 _logger.LogInformation("User is HR. Fetching employees for their DepartmentID: {DepartmentId}", currentUserDeptId);
                 query = query.Where(e => e.DepartmentID == currentUserDeptId);
             }
-            else 
+            else
             {
                 _logger.LogInformation("User is an Employee. Fetching only their own record.");
                 query = query.Where(e => e.ID == currentEmployeeId);
@@ -105,6 +107,8 @@ namespace PayrollManagementAPI.Services.Employee
                     WorkLocationName = e.WorkLocation?.LocationName,
                     DepartmentName = e.Department?.DepartmentName,
                     DesignationName = e.Designation?.DesignationName,
+                    LevelID = e.LevelID,
+                    LevelName = e.Level?.LevelName,
                     ReportingTo = e.ReportingTo,
                     ReportingToName = e.ReportingToManager != null ? $"{e.ReportingToManager.FirstName} {e.ReportingToManager.MiddleName} {e.ReportingToManager.LastName}" : "N/A",
                     Role = role
@@ -121,6 +125,7 @@ namespace PayrollManagementAPI.Services.Employee
                 .Include(e => e.WorkLocation)
                 .Include(e => e.Department)
                 .Include(e => e.Designation)
+                .Include(e => e.Level)
                 .Include(e => e.ReportingToManager)
                 .FirstOrDefaultAsync(e => e.ID == id && e.IsDeleted == false);
 
@@ -130,12 +135,12 @@ namespace PayrollManagementAPI.Services.Employee
                 return null;
             }
 
-            string role = ""; 
+            string role = "";
             var user = await _userManager.FindByEmailAsync(emp.EmailAddress);
             if (user != null)
             {
                 var roles = await _userManager.GetRolesAsync(user);
-                role = roles.FirstOrDefault(); 
+                role = roles.FirstOrDefault();
             }
 
             return new EmployeeDetailDto
@@ -158,10 +163,12 @@ namespace PayrollManagementAPI.Services.Employee
                 DesignationID = emp.DesignationID,
                 DesignationName = emp.Designation?.DesignationName,
                 ReportingTo = emp.ReportingTo,
+                LevelID = emp.LevelID,
+                LevelName = emp.Level?.LevelName,
                 ReportingToName = emp.ReportingToManager != null ? $"{emp.ReportingToManager.FirstName} {emp.ReportingToManager.LastName}" : "N/A",
                 Role = role,
                 IsActive = emp.IsActive,
-                IsDeleted= emp.IsDeleted
+                IsDeleted = emp.IsDeleted
             };
         }
 
@@ -187,6 +194,8 @@ namespace PayrollManagementAPI.Services.Employee
                     WorkLocationName = e.WorkLocation.LocationName,
                     DepartmentName = e.Department.DepartmentName,
                     DesignationName = e.Designation.DesignationName,
+                    LevelID = e.LevelID,
+                    LevelName = e.Level != null ? e.Level.LevelName : null,
                     ReportingToName = e.ReportingToManager != null ? $"{e.ReportingToManager.FirstName} {e.ReportingToManager.LastName}" : "N/A",
 
                     // Project related one-to-one entities
@@ -235,7 +244,7 @@ namespace PayrollManagementAPI.Services.Employee
                       {
                           TDSAmount = t.TDSAmount
                       }).FirstOrDefault()
-                      })
+                })
                        .FirstOrDefaultAsync();
 
             if (employeeDetails == null)
@@ -275,6 +284,7 @@ namespace PayrollManagementAPI.Services.Employee
             employeeToUpdate.WorkLocationID = updateDto.WorkLocationID;
             employeeToUpdate.DepartmentID = updateDto.DepartmentID;
             employeeToUpdate.DesignationID = updateDto.DesignationID;
+            employeeToUpdate.LevelID = updateDto.LevelID;
             employeeToUpdate.ReportingTo = updateDto.ReportingTo;
             if (updateDto.DateOfLeaving.HasValue)
             {
@@ -324,6 +334,7 @@ namespace PayrollManagementAPI.Services.Employee
                 .Include(e => e.WorkLocation)
                 .Include(e => e.Department)
                 .Include(e => e.Designation)
+                .Include(e => e.Level)
                 .Include(e => e.ReportingToManager)
                 .FirstOrDefaultAsync(e => e.EmployeeCode == employeeCode && e.IsDeleted == false);
 
@@ -351,6 +362,8 @@ namespace PayrollManagementAPI.Services.Employee
                 DepartmentName = emp.Department?.DepartmentName,
                 DesignationID = emp.DesignationID,
                 DesignationName = emp.Designation?.DesignationName,
+                LevelID = emp.LevelID,
+                LevelName = emp.Level?.LevelName,
                 ReportingTo = emp.ReportingTo,
                 ReportingToName = emp.ReportingToManager != null ? $"{emp.ReportingToManager.FirstName} {emp.ReportingToManager.LastName}" : "N/A",
                 IsActive = emp.IsActive,
@@ -367,7 +380,7 @@ namespace PayrollManagementAPI.Services.Employee
             try
             {
                 var employeeToDelete = await _context.Employees
-                    .Include(e => e.ApplicationUser) 
+                    .Include(e => e.ApplicationUser)
                     .FirstOrDefaultAsync(e => e.ID == id);
 
                 if (employeeToDelete == null || employeeToDelete.IsDeleted)
@@ -378,7 +391,7 @@ namespace PayrollManagementAPI.Services.Employee
                 }
 
                 employeeToDelete.IsActive = false;
-                employeeToDelete.IsDeleted = true; 
+                employeeToDelete.IsDeleted = true;
                 employeeToDelete.DateOfLeaving = DateTime.UtcNow;
 
                 if (employeeToDelete.ApplicationUser != null)
@@ -438,10 +451,10 @@ namespace PayrollManagementAPI.Services.Employee
         {
             var employees = await _context.Employees
                 .Include(e => e.WorkLocation)
+                .Include(e => e.Level)
                 .Where(e => e.IsActive && !e.IsDeleted)
                 .Select(e => new {
                     Employee = e,
-                    Plant = e.WorkLocation.LocationName,
                     PFDetail = _context.EmployeePFDetails
                                        .Where(p => p.EmployeeID == e.ID && !p.IsDeleted)
                                        .FirstOrDefault(),
@@ -456,12 +469,16 @@ namespace PayrollManagementAPI.Services.Employee
             {
                 Id = e.Employee.ID,
                 FullName = $"{e.Employee.FirstName} {e.Employee.MiddleName} {e.Employee.LastName} ({e.Employee.EmployeeCode})",
-                Plant = e.Plant,
+                EmpName = $"{e.Employee.FirstName} {e.Employee.MiddleName} {e.Employee.LastName}",
                 Gender = e.Employee.Gender,
                 PFDeductionPercentage = e.PFDetail?.PFDeductionPercentage ?? 12.0m,
                 State = e.Employee.WorkLocation?.State,
                 IsCappedAt15k = e.PFDetail?.IsCappedAt15k ?? false,
-                TDSAmount = e.TDSDetail?.TDSAmount ?? 0m
+                TDSAmount = e.TDSDetail?.TDSAmount ?? 0m,
+
+                LevelID = e.Employee.LevelID,
+                LevelName = e.Employee.Level != null ? e.Employee.Level.LevelName : null,
+                LevelOrder = e.Employee.Level != null ? e.Employee.Level.LevelOrder : null
             })
             .OrderBy(e => e.FullName)
             .ToList();
@@ -486,7 +503,7 @@ namespace PayrollManagementAPI.Services.Employee
                     e.LastName,
                     e.EmployeeCode
                 })
-                .ToListAsync(); 
+                .ToListAsync();
 
             return rawEmployees
                 .Select(e => new EmployeeSelectionDto
@@ -535,12 +552,27 @@ namespace PayrollManagementAPI.Services.Employee
                     Id = e.ID,
                     FullName = $"{e.FirstName} {e.MiddleName} {e.LastName} ({e.EmployeeCode})"
                 })
-                .OrderBy(e => e.FullName) 
+                .OrderBy(e => e.FullName)
                 .ToList();
 
             _logger.LogInformation("Found {Count} employees matching the criteria.", employees.Count);
 
             return employees;
+        }
+
+        public async Task<bool> SetEmployeeReportingAsync(SetReportingDto dto)
+        {
+            var employee = await _context.Employees
+                .FirstOrDefaultAsync(e => e.ID == dto.EmployeeId && !e.IsDeleted);
+
+            if (employee == null)
+                return false;
+
+            employee.ReportingTo = dto.ReportingToId;
+
+            await _context.SaveChangesAsync();
+
+            return true;
         }
 
     }

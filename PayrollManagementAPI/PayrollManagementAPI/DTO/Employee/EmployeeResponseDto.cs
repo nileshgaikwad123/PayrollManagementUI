@@ -14,7 +14,7 @@ namespace PayrollManagementAPI.DTO.Employee
         public string MobileNumber { get; set; }
         public DateTime? DateOfJoining { get; set; }
         public DateTime? DateOfLeaving { get; set; }
-        
+
         public int? WorkLocationID { get; set; }
         public int? DepartmentID { get; set; }
         public int? DesignationID { get; set; }

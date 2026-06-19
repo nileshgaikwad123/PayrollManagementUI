@@ -16,5 +16,6 @@ namespace PayrollManagementAPI.Services.Employee
         Task<IEnumerable<EmployeeSelectionDto>> GetEmployeeSelectionListAsync();
         Task<IEnumerable<EmployeeSelectionDto>> GetEmployeesByRoleAsync(string role);
         Task<IEnumerable<EmployeeSelectionDto>> GetEmployeesByRoleAndDepartmentAsync(string role, int departmentId);
+        Task<bool> SetEmployeeReportingAsync(SetReportingDto dto);
     }
 }

@@ -39,6 +39,7 @@ using PayrollManagementAPI.Services.LeaveEncashment;
 using PayrollManagementAPI.Services.LeaveManagement;
 using PayrollManagementAPI.Services.LeaveType;
 using PayrollManagementAPI.Services.Loan;
+using PayrollManagementAPI.Services.Level;
 using PayrollManagementAPI.Services.LoanApplication;
 using PayrollManagementAPI.Services.LoanMaster;
 using PayrollManagementAPI.Services.Notification;
@@ -61,6 +62,7 @@ using PayrollManagementAPI.Services.WorkLocation;
 using Swashbuckle.AspNetCore.Filters;
 using System.Text;
 using System.Text.Json.Serialization;
+using PayrollManagementAPI.Services.WeeklyOff;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -213,6 +215,8 @@ builder.Services.AddScoped<ITaxCalculationService, TaxCalculationService>();
 builder.Services.AddScoped<ILeaveEncashmentService, LeaveEncashmentService>();
 builder.Services.AddScoped<IGratuityService, GratuityService>();
 builder.Services.AddScoped<IFnFService,FnFService>();
+builder.Services.AddScoped<ILevelService, LevelService>();
+builder.Services.AddScoped<IWeeklyOffService, WeeklyOffService>();
 
 
 

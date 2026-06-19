@@ -13,17 +13,16 @@ import {
 import {
   getDepartments,
   getDesignations,
-  getEmployeesByRole,
   getRoles,
   getWorkLocations,
-  type EmployeeSelectItem,
   type MasterDataItem,
   type Role,
 } from "../../Services/MasterDataService";
 import { toast } from "sonner";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { addEmployee} from "./Services/EmployeeService";
+import { addEmployee } from "./Services/EmployeeService";
+import { getLevels, type Level } from "../Hierarchy/Services/LevelService";
 
 interface AddEmployeeModalProps {
   isOpen: boolean;
@@ -39,8 +38,7 @@ interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   toggleVisibility?: () => void;
 }
 
-interface SelectFieldProps
-  extends React.SelectHTMLAttributes<HTMLSelectElement> {
+interface SelectFieldProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label: string;
   name: string;
   children: React.ReactNode;
@@ -199,7 +197,7 @@ const INITIAL_FORM_STATE = {
   password: "",
   confirmPassword: "",
   role: "",
-  reportingTo: "",
+  levelID: "",
 };
 
 const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
@@ -212,10 +210,10 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
   const [departments, setDepartments] = useState<MasterDataItem[]>([]);
   const [designations, setDesignations] = useState<MasterDataItem[]>([]);
   const [roles, setRoles] = useState<Role[]>([]);
-  const [reportingManagers, setReportingManagers] = useState<
-    EmployeeSelectItem[]
-  >([]);
-  const [reportingToLabel, setReportingToLabel] = useState("Reporting To");
+  // const [reportingManagers, setReportingManagers] = useState<
+  //   EmployeeSelectItem[]
+  // >([]);
+  // const [reportingToLabel, setReportingToLabel] = useState("Reporting To");
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
@@ -229,6 +227,7 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
       hasSpecial: false,
     });
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+  const [levels, setLevels] = useState<Level[]>([]);
 
   useEffect(() => {
     if (
@@ -257,21 +256,24 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
       setFormData(INITIAL_FORM_STATE);
       setIsSubmitted(false);
       setPasswordError(null);
-      //setReportingManagers([]);
-      //setReportingToLabel("Reporting To");
+      // setReportingManagers([]);
+      // setReportingToLabel("Reporting To");
 
       const fetchMasterData = async () => {
         try {
-          const [locations, depts, desigs, rolesData] = await Promise.all([
-            getWorkLocations(),
-            getDepartments(),
-            getDesignations(),
-            getRoles(),
-          ]);
+          const [locations, depts, desigs, rolesData, levelData] =
+            await Promise.all([
+              getWorkLocations(),
+              getDepartments(),
+              getDesignations(),
+              getRoles(),
+              getLevels(),
+            ]);
           setWorkLocations(locations);
           setDepartments(depts);
           setDesignations(desigs);
           setRoles(rolesData);
+          setLevels(levelData);
         } catch {
           toast.error("Failed to load required data for the form.");
         }
@@ -281,7 +283,7 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
   }, [isOpen]);
 
   // useEffect(() => {
-  //   const { role, departmentID } = formData;  
+  //   const { role, departmentID } = formData;
 
   //   const fetchManagers = async () => {
   //     if (!role || !departmentID) {
@@ -292,80 +294,70 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
 
   //     try {
   //       let managers: EmployeeSelectItem[] = [];
+
   //       if (role === "Employee") {
-  //         setReportingToLabel("Reporting To (HR)");
-  //         managers = await getEmployeesByRoleAndDepartment("HR", parseInt(departmentID, 10));
+  //         setReportingToLabel("Reporting To (HR / Admin)");
+
+  //         const [hrManagers, adminManagers] = await Promise.all([
+  //           getEmployeesByRoleAndDepartment("HR", parseInt(departmentID, 10)),
+  //           getEmployeesByRole("Admin"),
+  //         ]);
+
+  //         managers = [...hrManagers, ...adminManagers];
   //       } else if (role === "HR") {
   //         setReportingToLabel("Reporting To (Admin)");
-  //         managers = await getEmployeesByRole("Admin");
+
+  //         const adminManagers = await getEmployeesByRole("Admin");
+  //         managers = adminManagers;
+  //       } else if (role === "Admin") {
+  //         setReportingToLabel("Reporting To (Admin)");
+
+  //         const adminManagers = await getEmployeesByRole("Admin");
+  //         managers = adminManagers;
   //       } else {
   //         setReportingToLabel("Reporting To");
+  //         managers = [];
   //       }
-        
-  //       setReportingManagers(currentManagers => {
-  //           if (JSON.stringify(currentManagers) !== JSON.stringify(managers)) {
-  //               setFormData(prev => ({ ...prev, reportingTo: "" }));
-  //               return managers;
-  //           }
-  //           return currentManagers;
-  //       });
 
+  //       // ✅ Remove duplicates by id (avoids duplicate Admins)
+  //       const uniqueManagers = Array.from(
+  //         new Map(managers.map((m) => [m.id, m])).values(),
+  //       );
+
+  //       setReportingManagers((currentManagers) => {
+  //         if (
+  //           JSON.stringify(currentManagers) !== JSON.stringify(uniqueManagers)
+  //         ) {
+  //           setFormData((prev) => ({ ...prev, reportingTo: "" }));
+  //           return uniqueManagers;
+  //         }
+  //         return currentManagers;
+  //       });
   //     } catch (error) {
   //       console.error("Failed to fetch reporting managers", error);
-  //       toast.error(`Failed to load the list of managers.`);
+  //       toast.error("Failed to load the list of managers.");
   //     }
   //   };
 
   //   fetchManagers();
-  // }, [formData.role, formData.departmentID, formData]); 
-
-   useEffect(() => {
-    // Only run this logic when the modal is open.
-    if (!isOpen) {
-      setReportingManagers([]); // Clear the list when modal closes
-      return;
-    }
-
-    const fetchAllManagers = async () => {
-      try {
-        // Fetch both Admin and HR roles concurrently for better performance.
-        const [adminManagers, hrManagers] = await Promise.all([
-          getEmployeesByRole("Admin"),
-          getEmployeesByRole("HR"),
-        ]);
-
-        // Combine the two lists of managers.
-        const allManagers = [...adminManagers, ...hrManagers];
-        
-        // Remove duplicates in case an employee has both roles.
-        const uniqueManagers = allManagers.filter((manager, index, self) =>
-            index === self.findIndex((m) => m.id === manager.id)
-        );
-
-        setReportingManagers(uniqueManagers);
-        setReportingToLabel("Reporting To"); // Keep the label static
-      } catch (error) {
-        console.error("Failed to fetch reporting managers", error);
-        toast.error(`Failed to load the list of managers.`);
-      }
-    };
-
-    fetchAllManagers();
-  }, [isOpen]);
+  // }, [formData.role, formData.departmentID, formData]);
 
   if (!isOpen) return null;
 
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleDateChange = (date: Date | null, name: 'dateOfBirth' | 'dateOfJoining') => {
-    setFormData(prev => ({ ...prev, [name]: date }));
+  const handleDateChange = (
+    date: Date | null,
+    name: "dateOfBirth" | "dateOfJoining",
+  ) => {
+    setFormData((prev) => ({ ...prev, [name]: date }));
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -390,26 +382,30 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
     try {
       const { ...dataToSend } = formData;
 
-        const toLocalDateString = (date: Date) => {
+      const toLocalDateString = (date: Date) => {
         const year = date.getFullYear();
-        const month = (date.getMonth() + 1).toString().padStart(2, '0'); 
-        const day = date.getDate().toString().padStart(2, '0');
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
+        const day = date.getDate().toString().padStart(2, "0");
         return `${year}-${month}-${day}`;
       };
 
       const payload = {
         ...dataToSend,
-        middleName: dataToSend.middleName ? dataToSend.middleName.trim() : undefined,
+        middleName: dataToSend.middleName
+          ? dataToSend.middleName.trim()
+          : undefined,
         workLocationID: parseInt(dataToSend.workLocationID, 10),
         departmentID: parseInt(dataToSend.departmentID, 10),
         designationID: parseInt(dataToSend.designationID, 10),
-        reportingTo: dataToSend.reportingTo
-          ? parseInt(dataToSend.reportingTo, 10)
-          : null,
-           dateOfBirth: dataToSend.dateOfBirth ? toLocalDateString(dataToSend.dateOfBirth) : "",
-        dateOfJoining: dataToSend.dateOfJoining ? toLocalDateString(dataToSend.dateOfJoining) : "",
+        levelID: parseInt(dataToSend.levelID, 10),
+        dateOfBirth: dataToSend.dateOfBirth
+          ? toLocalDateString(dataToSend.dateOfBirth)
+          : "",
+        dateOfJoining: dataToSend.dateOfJoining
+          ? toLocalDateString(dataToSend.dateOfJoining)
+          : "",
         isActive: true,
-        isDeleted: false
+        isDeleted: false,
       };
 
       await addEmployee(payload);
@@ -425,8 +421,8 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
     } finally {
       setIsLoading(false);
     }
-  }; 
-  
+  };
+
   return (
     <div className="fixed inset-0 bg-transparent backdrop-brightness-70 flex justify-center items-center z-50">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
@@ -482,31 +478,34 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
               required
             />
             <div>
-                <label htmlFor="dateOfBirth" className="block text-sm font-medium text-gray-700 mb-1">
-                    Date of Birth <span className="text-red-500">*</span>
-                </label>
-                <div className="relative">
-                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none z-10">
-                        <Calendar size={18} />
-                    </span>
-                    <DatePicker
-                        id="dateOfBirth"
-                        selected={formData.dateOfBirth}
-                        onChange={(date) => handleDateChange(date, 'dateOfBirth')}
-                        className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"
-                        placeholderText="dd-mm-yyyy" 
-                        dateFormat="dd-MM-yyyy" 
-                        showYearDropdown
-                        scrollableYearDropdown
-                        yearDropdownItemNumber={80}
-                        required
-                        autoComplete="off" 
-                        dropdownMode="select" 
-                        maxDate={new Date()} 
-                        wrapperClassName="w-full"
-                        strictParsing 
-                    />
-                </div>
+              <label
+                htmlFor="dateOfBirth"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                Date of Birth <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none z-10">
+                  <Calendar size={18} />
+                </span>
+                <DatePicker
+                  id="dateOfBirth"
+                  selected={formData.dateOfBirth}
+                  onChange={(date) => handleDateChange(date, "dateOfBirth")}
+                  className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                  placeholderText="dd-mm-yyyy"
+                  dateFormat="dd-MM-yyyy"
+                  showYearDropdown
+                  scrollableYearDropdown
+                  yearDropdownItemNumber={80}
+                  required
+                  autoComplete="off"
+                  dropdownMode="select"
+                  maxDate={new Date()}
+                  wrapperClassName="w-full"
+                  strictParsing
+                />
+              </div>
             </div>
             <SelectField
               label="Gender"
@@ -601,30 +600,33 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
             </SelectField>
 
             <div>
-                <label htmlFor="dateOfJoining" className="block text-sm font-medium text-gray-700 mb-1">
-                    Date of Joining <span className="text-red-500">*</span>
-                </label>
-                <div className="relative">
-                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none z-10">
-                        <Calendar size={18} />
-                    </span>
-                    <DatePicker
-                        id="dateOfJoining"
-                        selected={formData.dateOfJoining}
-                        onChange={(date) => handleDateChange(date, 'dateOfJoining')}
-                        className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"
-                        placeholderText="dd-mm-yyyy"
-                        dateFormat="dd-MM-yyyy"
-                        showYearDropdown
-                        scrollableYearDropdown
-                        yearDropdownItemNumber={15}
-                        required
-                        autoComplete="off"
-                        dropdownMode="select"
-                        wrapperClassName="w-full"
-                        strictParsing
-                    />
-                </div>
+              <label
+                htmlFor="dateOfJoining"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                Date of Joining <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 pointer-events-none z-10">
+                  <Calendar size={18} />
+                </span>
+                <DatePicker
+                  id="dateOfJoining"
+                  selected={formData.dateOfJoining}
+                  onChange={(date) => handleDateChange(date, "dateOfJoining")}
+                  className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                  placeholderText="dd-mm-yyyy"
+                  dateFormat="dd-MM-yyyy"
+                  showYearDropdown
+                  scrollableYearDropdown
+                  yearDropdownItemNumber={15}
+                  required
+                  autoComplete="off"
+                  dropdownMode="select"
+                  wrapperClassName="w-full"
+                  strictParsing
+                />
+              </div>
             </div>
 
             <SelectField
@@ -643,16 +645,16 @@ const AddEmployeeModal: React.FC<AddEmployeeModalProps> = ({
             </SelectField>
 
             <SelectField
-              label={reportingToLabel}
-              name="reportingTo"
-              value={formData.reportingTo}
+              label="Level"
+              name="levelID"
+              value={formData.levelID}
               onChange={handleChange}
-               disabled={reportingManagers.length === 0}
+              required
             >
-              <option value="">Select Reporting Manager</option>
-              {reportingManagers.map((manager) => (
-                <option key={manager.id} value={manager.id}>
-                  {manager.fullName}
+              <option value="">Select Level</option>
+              {levels.map((level) => (
+                <option key={level.id} value={level.id}>
+                  {level.levelOrder} ({level.levelName})
                 </option>
               ))}
             </SelectField>

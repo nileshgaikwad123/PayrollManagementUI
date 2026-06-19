@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, ArrowLeft, CheckCircle2, Loader2 } from "lucide-react";
-import EminenceLogo from "../../assets/eminencee_logo.png";
+import NcsLogo from "../../assets/Ncs_Logo.png";
 import { forgotPassword } from "./AuthService";
 import { toast } from "sonner";
 
@@ -54,8 +54,8 @@ const ForgotPassword: React.FC = () => {
           <div className="space-y-6">
             <div className="text-center">
               <img
-                src={EminenceLogo}
-                alt="Eminence Equipments Logo"
+                src={NcsLogo}
+                alt="Ncs Logo"
                 className="w-48 mx-auto mb-4"
               />
               <h2 className="text-2xl font-bold text-gray-800">
@@ -119,7 +119,7 @@ const ForgotPassword: React.FC = () => {
         )}
       </div>
       <p className="mt-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Eminence Equipments. All rights reserved.
+        © {new Date().getFullYear()} Ncs . All rights reserved.
       </p>
     </div>
   );

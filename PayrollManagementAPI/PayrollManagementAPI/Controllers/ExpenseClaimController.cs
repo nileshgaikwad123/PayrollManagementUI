@@ -66,7 +66,7 @@ namespace PayrollManagementAPI.Controllers
         }
 
         [HttpGet("pending-approvals")]
-        [Authorize(Roles = "Admin,HR,Manager")]
+        [Authorize(Roles = "Admin,HR,Manager,Employee")]
         public async Task<IActionResult> GetPendingApprovals()
         {
             try
@@ -83,7 +83,7 @@ namespace PayrollManagementAPI.Controllers
         }
 
         [HttpPut("{claimId}/status")]
-        [Authorize(Roles = "Admin,HR")]
+        [Authorize(Roles = "Admin,HR,Employee")]
         public async Task<IActionResult> UpdateClaimStatus(int claimId, [FromBody] UpdateExpenseStatusDto statusDto)
         {
             if (!ModelState.IsValid || (statusDto.Status != "Approved" && statusDto.Status != "Rejected"))
@@ -115,7 +115,7 @@ namespace PayrollManagementAPI.Controllers
             try
             {
                 var employeeId = GetCurrentEmployeeId();
-                bool isAdminOrHr = User.IsInRole("Admin") || User.IsInRole("HR");
+                bool isAdminOrHr = User.IsInRole("Admin") || User.IsInRole("HR") || User.IsInRole("Employee");
 
                 var stats = await _expenseClaimService.GetDashboardStatsAsync(employeeId, isAdminOrHr);
                 return Ok(stats);
@@ -128,7 +128,7 @@ namespace PayrollManagementAPI.Controllers
         }
 
         [HttpGet("claim-history")]
-        [Authorize(Roles = "Admin,HR")] 
+        [Authorize(Roles = "Admin,HR,Employee")]
         public async Task<IActionResult> GetClaimHistory()
         {
             try
@@ -144,7 +144,7 @@ namespace PayrollManagementAPI.Controllers
         }
 
         [HttpPost("generate-report")]
-        [Authorize(Roles = "Admin,HR")]
+        [Authorize(Roles = "Admin,HR,Employee")]
         public async Task<IActionResult> GenerateReport([FromBody] GenerateReportDto reportDto)
         {
             var fileBytes = await _expenseClaimService.GenerateExpenseReportAsync(reportDto.StartDate, reportDto.EndDate);
@@ -153,7 +153,7 @@ namespace PayrollManagementAPI.Controllers
         }
 
         [HttpPut("bulk-approve")]
-        [Authorize(Roles = "Admin,HR")]
+        [Authorize(Roles = "Admin,HR,Employee")]
         public async Task<IActionResult> BulkApprove([FromBody] BulkActionDto bulkActionDto)
         {
             var managerId = GetCurrentEmployeeId();
