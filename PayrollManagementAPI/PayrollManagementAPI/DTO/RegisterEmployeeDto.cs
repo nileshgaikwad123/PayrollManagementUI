@@ -18,6 +18,7 @@ namespace PayrollManagementAPI.DTO
         public int WorkLocationID { get; set; }
         public int DepartmentID { get; set; }
         public int DesignationID { get; set; }
+        public int? LevelID { get; set; }
         public int? ReportingTo { get; set; }
         [Required]
         public string AadhaarNumber { get; set; }

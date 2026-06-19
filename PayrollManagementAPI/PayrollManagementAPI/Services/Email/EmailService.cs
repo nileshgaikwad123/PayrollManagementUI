@@ -96,7 +96,7 @@ namespace PayrollManagementAPI.Services.Email
                 HtmlBody = $@"
                     <p>Dear {employeeName},</p>
                     <p>Please find your payslip for <b>{monthYear}</b> attached.</p>
-                    <p>Regards,<br/><b>EMINENCE EQUIPMENTS PVT. LTD.</b></p>"
+                    <p>Regards,<br/><b>Nucleosys Tech Pvt. Ltd.</b></p>"
             };
 
             if (!File.Exists(pdfFilePath))

@@ -93,6 +93,7 @@ namespace PayrollManagementAPI.Services.Auth
                     WorkLocationID = registerDto.WorkLocationID,
                     DepartmentID = registerDto.DepartmentID,
                     DesignationID = registerDto.DesignationID,
+                    LevelID = registerDto.LevelID,
                     ReportingTo = registerDto.ReportingTo,
                     IsActive = registerDto.IsActive,
                     IsDeleted = registerDto.IsDeleted,
@@ -240,12 +241,11 @@ namespace PayrollManagementAPI.Services.Auth
 
             var authClaims = new List<Claim>
             {
-                //new Claim(ClaimTypes.NameIdentifier, user.Id),
-                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()), // ✅ FIX
-                 new Claim("UserId", user.Id.ToString()),
+                new Claim(ClaimTypes.NameIdentifier, user.Id),
                 new Claim(ClaimTypes.Email, user.Email),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 new Claim("EmployeeId", user.EmployeeId.ToString()),
+                new Claim("LevelID", employee.LevelID?.ToString() ?? ""),
                 new Claim("WorkLocationID", employee.WorkLocationID.ToString()),
                 new Claim("DepartmentID", employee.DepartmentID.ToString()),
                 new Claim("DesignationID", employee.DesignationID.ToString()),
@@ -278,7 +278,7 @@ namespace PayrollManagementAPI.Services.Auth
                 LastName = employee.LastName,
                 IsActive = employee.IsActive,
                 IsDeleted = employee.IsDeleted,
-                EmployeeId=employee.ID,
+                EmployeeId = employee.ID,
                 DateOfJoining = employee.DateOfJoining,
                 Permissions = permissions
             };
@@ -329,17 +329,17 @@ namespace PayrollManagementAPI.Services.Auth
 
             var clientAppUrl = _configuration["AppSettings:ClientAppUrl"];
             //var resetLink = $"{clientAppUrl}/reset-password?email={Uri.EscapeDataString(user.Email)}&token={Uri.EscapeDataString(encodedToken)}";
-                var resetLink =
-           $"{clientAppUrl}/reset-password" +
-           $"?email={Uri.EscapeDataString(emailToSend)}" +
-           $"&token={encodedToken}";
+            var resetLink =
+       $"{clientAppUrl}/reset-password" +
+       $"?email={Uri.EscapeDataString(emailToSend)}" +
+       $"&token={encodedToken}";
             var logoUrl = "https://eminenceequipments.com/wp-content/uploads/2025/08/Untitled_design__15_-removebg-preview.png";
 
-        var userName = user.Employee?.FirstName ?? user.UserName; 
-        var teamName = "The PayrollPro Team"; 
-        var year = DateTime.Now.Year;
+            var userName = user.Employee?.FirstName ?? user.UserName;
+            var teamName = "The PayrollPro Team";
+            var year = DateTime.Now.Year;
 
-        var emailBody = $@"
+            var emailBody = $@"
 <!DOCTYPE html>
 <html lang=""en"">
 <head>
@@ -488,7 +488,7 @@ namespace PayrollManagementAPI.Services.Auth
                 return (IdentityResult.Failed(), "Invalid reset attempt.");
             }
 
-          
+
             var result = await _userManager.ResetPasswordAsync(
                 user,
                 resetPasswordDto.Token,
@@ -511,7 +511,7 @@ namespace PayrollManagementAPI.Services.Auth
                 user.EmployeeId,
                 employeeMessage);
 
-           
+
 
             return (IdentityResult.Success, "Password has been reset successfully.");
         }
@@ -541,7 +541,7 @@ namespace PayrollManagementAPI.Services.Auth
             "Password changed successfully for user {Email}",
             user.Email);
 
-            
+
             if (user.EmployeeId <= 0)
             {
                 _logger.LogWarning(

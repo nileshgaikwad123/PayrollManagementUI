@@ -99,7 +99,7 @@ namespace PayrollManagementAPI.Controllers
         }
 
         [HttpPost("change-password")]
-        [Authorize] 
+        [Authorize]
         public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto changePasswordDto)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

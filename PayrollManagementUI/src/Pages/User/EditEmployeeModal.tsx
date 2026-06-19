@@ -243,6 +243,7 @@ const EditEmployeeModal: React.FC<EditEmployeeModalProps> = ({
       await updateEmployee(employeeId, payload);
       toast.success("Personal details updated successfully.");
       onSuccess();
+      onClose();
     } catch (error: unknown) {
       const errorMessage =
         error instanceof Error
