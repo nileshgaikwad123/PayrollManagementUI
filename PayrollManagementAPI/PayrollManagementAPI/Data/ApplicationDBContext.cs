@@ -179,6 +179,12 @@ namespace PayrollManagementAPI.Data
             .HasForeignKey(p => p.EmployeeId)
             .OnDelete(DeleteBehavior.Restrict);
 
+            builder.Entity<Employee>()
+        .HasIndex(e => e.EmployeeCode)
+        .IsUnique()
+        .HasFilter("[IsDeleted] = 0");
+
+
 
         }
     }
