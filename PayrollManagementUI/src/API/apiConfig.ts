@@ -1,5 +1,5 @@
 const BASE_URL = "https://localhost:44363/api";
-//  const BASE_URL = "http://biometricapi.ncspms.in/api";
+  // const BASE_URL = "http://ncspayrollapi.ncspms.in/api";
 
 export const API_ENDPOINTS = {
   BaseUrl: BASE_URL,
